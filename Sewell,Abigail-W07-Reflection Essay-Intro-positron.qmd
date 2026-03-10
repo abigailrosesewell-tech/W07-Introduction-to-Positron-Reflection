@@ -1,0 +1,82 @@
+---
+title: "W07-Reflection Essay-Introduction to Positron"
+author: "Abigail Sewell"
+date: today
+format: 
+  html: 
+    toc: true
+    toc-depth: 4
+    number-sections: true
+    code-link: true
+    embed-resources: true
+editor: visual
+execute: 
+  freeze: auto
+---
+
+## Essay Prompt 1
+
+### Step 1: A Brief Introduction to Positron for R Users
+
+```{r}
+x <- 123
+```
+
+```{r}
+options(repos = c(CRAN = "https://cloud.r-project.org/"))
+#install.packages("tibble")
+#install.packages("ggplot2")
+library(tibble)
+library(ggplot2)
+
+set.seed(123)
+n <- 200
+scores <- pmin(pmax(round(rnorm(n, mean = 75, sd = 12)), 0), 100)
+
+students <- tibble(
+  student_id = sprintf("S%03d", seq_len(n)),
+  score = scores
+)
+
+p <- ggplot(students, aes(x = score)) +
+  geom_histogram(binwidth = 5, boundary = 0, fill = "#2c7fb8", color = "white") +
+  labs(title = "Distribution of Student Test Scores", x = "Score", y = "Count") +
+  theme_minimal()
+
+
+```
+
+### Step 3: Getting Started with Positron: A Quick Tour
+
+Asked Assistant\
+- "Please summarize the species data table"\
+- "What do you see in the current plot"\
+- "Based on data tab;es in my session please suggest starter code for interesting analysis"
+
+## Essay Prompt 2
+
+### Positron vs R Studio
+
+> Compared to R Studio, I like how Positron allows users to utilize AI in their codebooks by asking the Assistant for data and charts that can easily be integrated into the rendered file. I also enjoy that Positron has a Render on Save feature; I am unsure if R also has this but I had never used it before. This makes it easier to see the work I have coded as well as make sure I do not lose my file since I am saving my ork so often when rendering. Lastly, I enjoy Positron allows users to easily make R Studio/ Quarto files, as well as Python. Although I am not yet coding in Python, as the video in Step 3 showed, it is easy to make this switch and use Python in Positron. I am still more comfortable using R at the moment since it is so familiar to me, but I believe with more practice and time I will enjoy using Positron as well.
+
+## Essay Prompt 3
+
+### Using AI in Positron
+
+> In Step 4, the video shows how AI can help while coding in Positron. You can use AI to write code, fix errors, explain what functions do, and answer questions when you get stuck. The built in Positron Assistant helps troubleshoot problems in real time. Some AI tools are free with limits, while others require payment depending on the service and how much you use it.
+
+### AI Tools I Set Up
+
+> I installed GitHub Copilot through the GitHub Education program. After being accepted, I connected it to Positron. So far, Copilot has been the most helpful tool for me because it suggests code as I type and helps complete functions quickly. It saves time and makes coding feel smoother.
+
+### Is Copilot Helpful or Distracting?
+
+> After using Copilot, I found it mostly helpful. It speeds up my work by suggesting the correct syntax and helping with repetitive parts of coding, especially when using packages like ggplot2. It also helps prevent small mistakes. Sometimes it can feel a little distracting because it constantly suggests code, and not every suggestion is exactly what I want. However, overall I think it’s more helpful than distracting because it makes coding faster and helps me learn better coding patterns.
+
+### GitHub Copilot Accepted Image
+
+![](images/Screen%20Shot%202026-03-10%20at%204.24.55%20PM.png)
+
+## Essay Prompt 4
+
+### GitHub Pages URL
